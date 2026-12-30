@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e8cba7">
+  <meta name="description" content="煎饼序：一铲一翻，把大小不一的煎饼叠成从 1 到 N 的金色秩序。">
+  <title>煎饼序 · 把晨光叠成金塔</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#stage">跳到煎饼操作台</a>
+
+  <!-- 图标库：全部内联，无外部依赖 -->
+  <svg class="svg-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="icon-book" viewBox="0 0 24 24">
+        <path d="M4 5.5c2.6-.8 5.2-.5 8 1 2.8-1.5 5.4-1.8 8-1v13c-2.6-.8-5.2-.5-8 1-2.8-1.5-5.4-1.8-8-1v-13Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M12 6.5v13M7.5 9.2c1.4-.2 2.6.1 3.6.6M7.5 12.6c1.4-.2 2.6.1 3.6.6M16.5 9.2c-1.4-.2-2.6.1-3.6.6M16.5 12.6c-1.4-.2-2.6.1-3.6.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-archive" viewBox="0 0 24 24">
+        <path d="M4 8.5h16v10.2a1.3 1.3 0 0 1-1.3 1.3H5.3A1.3 1.3 0 0 1 4 18.7V8.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M3.2 4.8h17.6v3.7H3.2zM9.2 12.8h5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-restart" viewBox="0 0 24 24">
+        <path d="M5.2 9.2A7.4 7.4 0 1 1 4.8 14M5.2 9.2V4.4m0 4.8h4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-leave" viewBox="0 0 24 24">
+        <path d="M10 5H6.3A1.3 1.3 0 0 0 5 6.3v11.4A1.3 1.3 0 0 0 6.3 19H10M14.5 8l4 4-4 4M9.5 12h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="m6.5 6.5 11 11m0-11-11 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-trash" viewBox="0 0 24 24">
+        <path d="M5 7.5h14M9.2 7.5V5.3h5.6v2.2M6.8 7.5l.8 11a1.4 1.4 0 0 0 1.4 1.3h6a1.4 1.4 0 0 0 1.4-1.3l.8-11M10 11v5.2M14 11v5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-replay" viewBox="0 0 24 24">
+        <path d="M5.2 9.2A7.4 7.4 0 1 1 4.8 14M5.2 9.2V4.4m0 4.8h4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="m10.3 12.2 1.8-1.8 1.8 1.8M12.1 10.6v4.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-spark" viewBox="0 0 24 24">
+        <path d="M12 2.6c.7 4.9 2.5 6.7 7.4 7.4-4.9.7-6.7 2.5-7.4 7.4-.7-4.9-2.5-6.7-7.4-7.4 4.9-.7 6.7-2.5 7.4-7.4Z" fill="currentColor"/>
+        <path d="M18.6 15.4c.3 2 1 2.7 3 3-2 .3-2.7 1-3 3-.3-2-1-2.7-3-3 2-.3 2.7-1 3-3Z" fill="currentColor" opacity=".7"/>
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="m5.5 12.6 4.1 4.1 8.9-9.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M12 7.6v4.7l3 1.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-settings" viewBox="0 0 24 24">
+        <path d="M5 7h14M5 17h14M8.5 4.5v5M15.5 14.5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="8.5" cy="7" r="2.1" fill="currentColor" stroke="none"/>
+        <circle cx="15.5" cy="17" r="2.1" fill="currentColor" stroke="none"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- 整页厨房氛围背景 -->
+  <div class="kitchen-bg" aria-hidden="true">
+    <span class="bg-bokeh bg-bokeh-1"></span>
+    <span class="bg-bokeh bg-bokeh-2"></span>
+    <span class="bg-bokeh bg-bokeh-3"></span>
+    <span class="bg-tilewash"></span>
+    <span class="bg-shelf"></span>
+    <span class="bg-grain"></span>
+  </div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand" aria-label="煎饼序 Pancake Atelier">
+        <span class="brand-seal" aria-hidden="true">序</span>
+        <div class="brand-text">
+          <span class="brand-name">煎饼序</span>
+          <span class="brand-sub">PANCAKE ATELIER</span>
+        </div>
+      </div>
+      <nav class="top-nav" aria-label="主导航">
+        <button class="nav-btn" id="rulesBtn" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg>
+          <span>玩法说明</span>
+        </button>
+        <button class="nav-btn" id="historyBtn" type="button" aria-haspopup="dialog" aria-controls="historyDrawer">
+          <svg class="icon" aria-hidden="true"><use href="#icon-archive"></use></svg>
+          <span>历史记录</span>
+          <span class="count-badge" id="historyCount" aria-label="历史记录数量">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="workspace">
+      <!-- 左栏：目标蓝图与主厨手记 -->
+      <aside class="left-rail" aria-label="目标与小窍门">
+        <section class="card target-card">
+          <p class="card-kicker">出餐标准</p>
+          <h2 class="card-title">由小到大，<br>叠成金塔</h2>
+          <p class="card-copy">从<b>顶端</b>到<b>底端</b>依次是：</p>
+          <div class="target-tower" id="targetTower" aria-hidden="true"></div>
+          <div class="target-formula">
+            <span>顶 <b>1</b></span>
+            <i><svg class="icon" aria-hidden="true"><use href="#icon-arrow"></use></svg></i>
+            <span>底 <b id="targetN">6</b></span>
+          </div>
+        </section>
+
+        <section class="card tip-card">
+          <p class="card-kicker">主厨手记</p>
+          <h2 class="card-title card-title-sm">三句翻面口诀</h2>
+          <ol class="tips">
+            <li>
+              <span class="tip-num">01</span>
+              <p>先把最大的 <b>N</b> 送到最底端，它一归位就再也不用动。</p>
+            </li>
+            <li>
+              <span class="tip-num">02</span>
+              <p>想把哪张饼送到顶端？在它<b>正下方</b>落铲就行。</p>
+            </li>
+            <li>
+              <span class="tip-num">03</span>
+              <p>每步只动缝隙上方；底边缝隙能翻起<b>整摞</b>。</p>
+            </li>
+          </ol>
+        </section>
+
+        <p class="side-note" id="storageNote">记录只保存在这台设备的浏览器里</p>
+      </aside>
+
+      <!-- 中栏：煎饼操作台 -->
+      <section class="center-col" aria-label="煎饼操作台">
+        <div class="stage-topbar">
+          <div class="mode-pill" id="modePill" data-mode="idle">
+            <span class="mode-dot" aria-hidden="true"></span>
+            <span id="modeText">等待开火</span>
+          </div>
+          <div class="hud" aria-label="本局数据">
+            <div class="hud-item">
+              <span>翻面</span>
+              <strong id="hudMoves">0</strong>
+            </div>
+            <span class="hud-sep" aria-hidden="true"></span>
+            <div class="hud-item">
+              <span>用时</span>
+              <strong id="hudTimer">00:00</strong>
+            </div>
+            <span class="hud-sep" aria-hidden="true"></span>
+            <div class="hud-item hud-goal">
+              <span>目标</span>
+              <strong id="hudGoal">顶 1 · 底 6</strong>
+            </div>
+          </div>
+        </div>
+
+        <section class="stage" id="stage" data-phase="setup" tabindex="-1" aria-label="煎饼游戏场景">
+          <!-- 静态厨房场景：吊灯、墙柜、手工瓷砖、大理石台面 -->
+          <div class="stage-scene" aria-hidden="true">
+            <div class="scene-wall"></div>
+            <div class="scene-wall-grain"></div>
+            <div class="scene-cabinet cabinet-left"></div>
+            <div class="scene-cabinet cabinet-right"></div>
+            <div class="scene-crown"></div>
+            <div class="scene-tiles" id="sceneTiles"></div>
+            <div class="scene-tile-shade"></div>
+            <div class="scene-brass-rail"></div>
+
+            <div class="lamps">
+              <div class="lamp lamp-left">
+                <span class="lamp-cord"></span>
+                <span class="lamp-shade"></span>
+                <span class="lamp-bulb"></span>
+                <span class="lamp-beam"></span>
+                <span class="lamp-halo"></span>
+              </div>
+              <div class="lamp lamp-center">
+                <span class="lamp-cord"></span>
+                <span class="lamp-shade"></span>
+                <span class="lamp-bulb"></span>
+                <span class="lamp-beam"></span>
+                <span class="lamp-halo"></span>
+              </div>
+              <div class="lamp lamp-right">
+                <span class="lamp-cord"></span>
+                <span class="lamp-shade"></span>
+                <span class="lamp-bulb"></span>
+                <span class="lamp-beam"></span>
+                <span class="lamp-halo"></span>
+              </div>
+            </div>
+
+            <div class="scene-counter">
+              <svg class="counter-veins" viewBox="0 0 900 240" preserveAspectRatio="none">
+                <path d="M-30 54 C 110 8, 210 104, 336 70 S 566 20, 690 80 S 858 116, 940 62" fill="none" stroke="rgba(142,116,92,.34)" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M-20 58 C 112 20, 206 110, 330 80 S 562 36, 686 90 S 850 126, 930 74" fill="none" stroke="rgba(255,255,255,.58)" stroke-width="5" stroke-linecap="round"/>
+                <path d="M96 174 C 190 142, 250 190, 344 168 S 500 128, 592 154 S 744 192, 860 146" fill="none" stroke="rgba(155,124,94,.26)" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M-10 120 C 70 106, 96 144, 162 134" fill="none" stroke="rgba(166,135,104,.24)" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M630 40 C 674 48, 690 28, 742 34" fill="none" stroke="rgba(157,124,94,.28)" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M722 204 C 768 188, 806 202, 880 178" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="3.6" stroke-linecap="round"/>
+              </svg>
+              <div class="counter-edge"></div>
+            </div>
+
+            <div class="decor decor-jar">
+              <span class="jar-lid"></span>
+              <span class="jar-knob"></span>
+              <span class="jar-body"><span class="jar-honey"></span><span class="jar-label">蜜</span></span>
+            </div>
+            <div class="decor decor-herb">
+              <span class="herb-leaf l1"></span>
+              <span class="herb-leaf l2"></span>
+              <span class="herb-leaf l3"></span>
+              <span class="herb-leaf l4"></span>
+              <span class="herb-leaf l5"></span>
+              <span class="herb-pot"></span>
+            </div>
+            <div class="scene-vignette"></div>
+          </div>
+
+          <!-- 可交互的煎饼操作区 -->
+          <div class="playfield" id="playfield" tabindex="-1">
+            <div class="board" id="board" aria-hidden="true">
+              <span class="board-grain"></span>
+              <span class="board-sheen"></span>
+              <span class="garnish sprig"></span>
+              <span class="garnish berry berry-1"></span>
+              <span class="garnish berry berry-2"></span>
+              <span class="garnish berry berry-3"></span>
+              <span class="garnish butter-pat"></span>
+            </div>
+            <div class="stack-shadow" id="stackShadow" aria-hidden="true"></div>
+            <div class="pancake-stack" id="pancakeStack" role="img" aria-label="煎饼堆"></div>
+            <div class="flip-layer" id="flipLayer" aria-hidden="true"></div>
+
+            <div class="gap-indicator" id="gapIndicator" aria-hidden="true">
+              <span class="gap-line"></span>
+              <span class="gap-tag" id="gapTag">
+                <svg class="gap-tag-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 17.2c2.3-.8 4-2 5.2-3.6M7.4 19.6c2.1-1.3 4.7-3.8 6.2-6.1M12.6 18.4c2.2-1.3 4.5-3.6 5.7-5.7M6.2 10.8 16 4.2a2.3 2.3 0 0 1 3 .6l.9 1.3a2.3 2.3 0 0 1-.5 3.1l-9.6 7.2-3.6-5.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M11.4 13.2c1.3-.9 2.9-2 4.1-3.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <span id="gapTagText">翻起上方 2 张</span>
+              </span>
+            </div>
+
+            <div class="gap-layer" id="gapLayer" role="group" aria-label="选择要翻面的缝隙"></div>
+
+            <div class="steam-layer" id="steamLayer" aria-hidden="true">
+              <span class="steam steam-1"></span>
+              <span class="steam steam-2"></span>
+              <span class="steam steam-3"></span>
+              <span class="steam steam-4"></span>
+            </div>
+
+            <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
+            <div class="spatula" id="spatula" aria-hidden="true">
+              <div class="spatula-swing" id="spatulaSwing">
+                <svg class="spatula-svg" viewBox="0 0 232 90" focusable="false">
+                  <defs>
+                    <linearGradient id="spatula-blade" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#fffdf7"/>
+                      <stop offset=".28" stop-color="#efe7da"/>
+                      <stop offset=".56" stop-color="#cfc3b2"/>
+                      <stop offset=".8" stop-color="#e9dfd0"/>
+                      <stop offset="1" stop-color="#a89683"/>
+                    </linearGradient>
+                    <linearGradient id="spatula-neck" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#fbf5ea"/>
+                      <stop offset=".5" stop-color="#b8a996"/>
+                      <stop offset="1" stop-color="#8f7d6b"/>
+                    </linearGradient>
+                    <linearGradient id="spatula-wood" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#bd7e47"/>
+                      <stop offset=".22" stop-color="#9a5b2e"/>
+                      <stop offset=".66" stop-color="#6d3c1b"/>
+                      <stop offset="1" stop-color="#4e2912"/>
+                    </linearGradient>
+                    <linearGradient id="spatula-brass" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#ffe6a3"/>
+                      <stop offset=".45" stop-color="#d59a42"/>
+                      <stop offset="1" stop-color="#915a22"/>
+                    </linearGradient>
+                    <mask id="spatula-slots" maskUnits="userSpaceOnUse" x="0" y="0" width="232" height="90">
+                      <rect x="0" y="0" width="232" height="90" fill="#fff"/>
+                      <rect x="31" y="38.5" width="21" height="6.4" rx="3.2" transform="rotate(-2.2 41.5 41.7)" fill="#000"/>
+                      <rect x="58" y="38.2" width="23" height="6.4" rx="3.2" transform="rotate(-2.2 69.5 41.4)" fill="#000"/>
+                      <rect x="87" y="37.8" width="19" height="6.4" rx="3.2" transform="rotate(-2.2 96.5 41)" fill="#000"/>
+                    </mask>
+                  </defs>
+                  <ellipse cx="76" cy="63" rx="64" ry="12" fill="rgba(45,21,7,.24)"/>
+                  <!-- 手柄与黄铜箍 -->
+                  <rect x="142" y="30" width="82" height="30" rx="15" fill="url(#spatula-wood)" stroke="#3e200e" stroke-width="1.1"/>
+                  <path d="M157 34.5c17-2.2 38-2.2 55 0" fill="none" stroke="rgba(255,220,167,.45)" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M166 53.5c12 1.6 28 1.6 42 0" fill="none" stroke="rgba(43,20,7,.45)" stroke-width="1.8" stroke-linecap="round"/>
+                  <rect x="143" y="29.5" width="14" height="31" rx="3.5" fill="url(#spatula-brass)" stroke="#7d4d1f" stroke-width="1"/>
+                  <circle cx="165" cy="45" r="3.1" fill="url(#spatula-brass)" stroke="#6f441c" stroke-width=".8"/>
+                  <circle cx="203" cy="45" r="3.1" fill="url(#spatula-brass)" stroke="#6f441c" stroke-width=".8"/>
+                  <!-- 铲颈 -->
+                  <path d="M118 39.5 147 38.5v13l-29-1Z" fill="url(#spatula-neck)" stroke="#887563" stroke-width="1"/>
+                  <!-- 铲面（带镂空槽） -->
+                  <path d="M6 45 C6 36 14 29.5 28 29.5 L100 26.5 C116 25.8 131 34.5 136 45 C131 55.5 116 64.2 100 63.5 L28 60.5 C14 60.5 6 54 6 45 Z" fill="url(#spatula-blade)" stroke="#887563" stroke-width="1.1" mask="url(#spatula-slots)"/>
+                  <path d="M22 31.2 99 28.4c14-.7 27 6.6 32 15.6" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.6" stroke-linecap="round"/>
+                  <rect x="31" y="38.5" width="21" height="6.4" rx="3.2" transform="rotate(-2.2 41.5 41.7)" fill="none" stroke="rgba(91,70,49,.35)" stroke-width=".8"/>
+                  <rect x="58" y="38.2" width="23" height="6.4" rx="3.2" transform="rotate(-2.2 69.5 41.4)" fill="none" stroke="rgba(91,70,49,.35)" stroke-width=".8"/>
+                  <rect x="87" y="37.8" width="19" height="6.4" rx="3.2" transform="rotate(-2.2 96.5 41)" fill="none" stroke="rgba(91,70,49,.35)" stroke-width=".8"/>
+                  <path d="M11.5 48.5c5 7.6 20 10.2 38 10.9l46 2.7" fill="none" stroke="rgba(99,78,57,.36)" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- 开始界面 -->
+          <div class="start-overlay is-visible" id="startOverlay">
+            <div class="start-card" role="region" aria-labelledby="startTitle">
+              <span class="menu-corner corner-tl" aria-hidden="true"></span>
+              <span class="menu-corner corner-tr" aria-hidden="true"></span>
+              <span class="menu-corner corner-bl" aria-hidden="true"></span>
+              <span class="menu-corner corner-br" aria-hidden="true"></span>
+
+              <div class="menu-eyebrow">
+                <span>晨间限定</span>
+                <i aria-hidden="true"></i>
+                <span>主厨挑战</span>
+              </div>
+              <h2 class="start-title" id="startTitle">把晨光，<br><em>叠成金塔</em></h2>
+              <p class="start-sub">一铲、一翻，把大小不一的煎饼叠成从 1 到 N 的完美序曲。</p>
+
+              <div class="n-picker">
+                <div class="n-picker-head">
+                  <span class="n-picker-label" id="nPickerLabel">这一摞，要几张？</span>
+                  <span class="difficulty-chip" id="nDifficulty">经典 · 6 张</span>
+                </div>
+                <div class="n-stepper">
+                  <button class="stepper-btn" id="nMinus" type="button" aria-label="减少一张煎饼">
+                    <span aria-hidden="true">−</span>
+                  </button>
+                  <div class="n-value" aria-live="polite">
+                    <strong id="nValue">6</strong>
+                    <span>张</span>
+                  </div>
+                  <button class="stepper-btn" id="nPlus" type="button" aria-label="增加一张煎饼">
+                    <span aria-hidden="true">+</span>
+                  </button>
+                </div>
+                <div class="n-range-wrap">
+                  <input type="range" id="nRange" min="3" max="12" step="1" value="6" aria-labelledby="nPickerLabel" aria-valuetext="6 张，经典">
+                  <div class="range-ticks" aria-hidden="true">
+                    <span>3</span><span>6</span><span>9</span><span>12</span>
+                  </div>
+                </div>
+                <div class="n-quick" role="group" aria-label="常用张数">
+                  <button type="button" data-n="3">3 张</button>
+                  <button type="button" data-n="6">6 张</button>
+                  <button type="button" data-n="9">9 张</button>
+                  <button type="button" data-n="12">12 张</button>
+                </div>
+              </div>
+
+              <button class="btn btn-primary btn-start" id="startBtn" type="button">
+                <span class="btn-start-main">
+                  <span>开始摊饼</span>
+                  <small id="startBtnMeta">6 张 · 经典</small>
+                </span>
+                <span class="btn-start-arrow" aria-hidden="true">
+                  <svg class="icon"><use href="#icon-arrow"></use></svg>
+                </span>
+              </button>
+
+              <div class="start-foot">
+                <button class="link-btn" id="startRulesBtn" type="button">先看玩法</button>
+                <span aria-hidden="true">·</span>
+                <button class="link-btn" id="startHistoryBtn" type="button" aria-haspopup="dialog" aria-controls="historyDrawer">翻翻历史 <span id="startHistoryCount">0</span></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 成功时的短暂徽章 -->
+          <div class="win-burst" id="winBurst" aria-hidden="true">
+            <div class="win-stamp">
+              <span class="win-stamp-top">GOLDEN STACK</span>
+              <strong>叠成啦</strong>
+              <span class="win-stamp-rule"></span>
+              <span class="win-stamp-sub" id="winBurstSub">6 步 · 完美出餐</span>
+            </div>
+          </div>
+
+          <!-- 成功后的常驻小条：不遮挡煎饼结果 -->
+          <div class="win-dock" id="winDock" hidden>
+            <span class="win-dock-seal" aria-hidden="true">
+              <svg class="icon"><use href="#icon-check"></use></svg>
+            </span>
+            <div class="win-dock-text">
+              <strong id="winDockTitle">出餐成功</strong>
+              <span id="winDockMeta">6 步 · 00:32</span>
+            </div>
+            <div class="win-dock-actions">
+              <button class="dock-btn" id="dockReplayBtn" type="button">重玩</button>
+              <button class="dock-btn dock-btn-primary" id="dockNewBtn" type="button">下一摞</button>
+            </div>
+          </div>
+        </section>
+
+        <p class="stage-caption" id="stageCaption">选好张数，开始后移动锅铲寻找缝隙；按 <kbd>Tab</kbd> 再按 <kbd>Enter</kbd> 也能落铲。</p>
+      </section>
+
+      <!-- 右栏：本局订单与操作 -->
+      <aside class="right-rail" aria-label="本局订单与操作">
+        <section class="card ticket-card" id="ticketCard">
+          <div class="ticket-head">
+            <p class="card-kicker">本局订单</p>
+            <span class="ticket-status" id="ticketStatus" data-status="idle">待开火</span>
+          </div>
+          <h2 class="ticket-title" id="ticketTitle">叠成金塔</h2>
+
+          <div class="ticket-body" id="ticketBody">
+            <div class="ticket-row">
+              <span>自顶到底</span>
+              <strong id="orderGoal">1 · 2 · 3 · 4 · 5 · 6</strong>
+            </div>
+            <div class="ticket-row ticket-row-start">
+              <span>本摞起点</span>
+              <span class="ticket-initial" id="orderInitial">等待开火</span>
+            </div>
+            <div class="ticket-perf" aria-hidden="true"></div>
+            <div class="ticket-stats">
+              <div>
+                <span>本次翻面</span>
+                <strong id="ticketMoves">0</strong>
+              </div>
+              <div>
+                <span>参考最少</span>
+                <strong id="ticketOptimal">—</strong>
+              </div>
+              <div>
+                <span>历史最佳</span>
+                <strong id="ticketBest">—</strong>
+              </div>
+            </div>
+            <p class="ticket-footnote" id="ticketFootnote">移动锅铲，金色落点会告诉你这一铲会翻起几张。</p>
+          </div>
+
+          <div class="result-box" id="resultBox" hidden>
+            <div class="result-heading">
+              <span class="result-seal" aria-hidden="true">叠成</span>
+              <div>
+                <h3 id="resultTitle">叠得漂亮！</h3>
+                <p id="resultSummary">以 6 步叠成金塔。</p>
+              </div>
+            </div>
+            <div class="result-grid">
+              <div>
+                <span>本次翻面</span>
+                <strong id="resMoves">6</strong>
+              </div>
+              <div>
+                <span>参考最少</span>
+                <strong id="resOptimal">6</strong>
+              </div>
+              <div>
+                <span>用时</span>
+                <strong id="resTime">00:32</strong>
+              </div>
+              <div>
+                <span>历史最佳</span>
+                <strong id="resBest">6 步</strong>
+              </div>
+            </div>
+            <div class="result-flag" id="resultFlag">首次收录 · 新纪录</div>
+            <p class="result-time" id="resultCompletedAt">完成于 2026-12-20 22:41</p>
+          </div>
+        </section>
+
+        <section class="card controls-card" id="playControls" aria-label="本局操作">
+          <button class="btn btn-secondary" id="restartBtn" type="button" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#icon-restart"></use></svg>
+            <span>重新开始本摞</span>
+          </button>
+          <button class="btn btn-ghost-danger" id="abandonBtn" type="button" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#icon-leave"></use></svg>
+            <span>放弃关卡，回到设置</span>
+          </button>
+          <p class="controls-hint" id="controlsHint">开始后可重新开始或放弃本局</p>
+        </section>
+
+        <section class="card controls-card result-controls" id="resultControls" aria-label="成功后的操作" hidden>
+          <button class="btn btn-primary" id="newGameBtn" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#icon-spark"></use></svg>
+            <span>再来一局 · 新排列</span>
+          </button>
+          <button class="btn btn-secondary" id="replaySameBtn" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#icon-replay"></use></svg>
+            <span>重玩本排列</span>
+          </button>
+          <button class="btn btn-ghost" id="backToSetupBtn" type="button">
+            <svg class="icon" aria-hidden="true"><use href="#icon-settings"></use></svg>
+            <span>调整张数</span>
+          </button>
+        </section>
+
+        <p class="side-note" id="bestRuleNote">最佳成绩：步数更少优先，同歩数比用时</p>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 抽屉遮罩 -->
+  <div class="scrim" id="scrim" hidden></div>
+
+  <!-- 历史记录抽屉 -->
+  <aside class="drawer" id="historyDrawer" role="dialog" aria-modal="true" aria-labelledby="historyTitle" hidden>
+    <header class="drawer-head">
+      <div>
+        <p class="card-kicker">YOUR KITCHEN NOTES</p>
+        <h2 id="historyTitle">出餐档案</h2>
+      </div>
+      <button class="icon-btn drawer-close" type="button" data-close-drawer aria-label="关闭历史记录">
+        <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+      </button>
+    </header>
+
+    <div class="history-summary">
+      <div class="history-summary-item">
+        <strong id="histCount">0</strong>
+        <span>道已收录</span>
+      </div>
+      <div class="history-summary-item">
+        <strong id="histPlays">0</strong>
+        <span>次成功出餐</span>
+      </div>
+      <div class="history-summary-item">
+        <strong id="histPerfect">0</strong>
+        <span>次最优出餐</span>
+      </div>
+      <button class="btn btn-small btn-danger-soft" id="clearHistoryBtn" type="button" disabled>
+        <svg class="icon" aria-hidden="true"><use href="#icon-trash"></use></svg>
+        <span>清空历史</span>
+      </button>
+    </div>
+
+    <div class="history-list" id="historyList"></div>
+
+    <p class="drawer-note" id="historyNote">历史记录保存在这台设备的浏览器中。每个初始排列只占一条，重玩会刷新最佳成绩。</p>
+  </aside>
+
+  <!-- 玩法说明抽屉 -->
+  <aside class="drawer rules-drawer" id="rulesDrawer" role="dialog" aria-modal="true" aria-labelledby="rulesTitle" hidden>
+    <header class="drawer-head">
+      <div>
+        <p class="card-kicker">HOW TO PLAY</p>
+        <h2 id="rulesTitle">掌勺三步</h2>
+      </div>
+      <button class="icon-btn drawer-close" type="button" data-close-drawer aria-label="关闭玩法说明">
+        <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+      </button>
+    </header>
+
+    <div class="rules-body">
+      <div class="rules-demo" aria-hidden="true">
+        <div class="rules-demo-stack">
+          <span style="--w:44%"><i></i><b>2</b></span>
+          <span style="--w:72%"><i></i><b>4</b></span>
+          <span style="--w:100%"><i></i><b>6</b></span>
+        </div>
+        <div class="rules-demo-cut"><i></i><em>翻起上方 2 张</em></div>
+        <div class="rules-demo-note">缝隙下方的饼保持不动</div>
+      </div>
+
+      <ol class="rule-list">
+        <li>
+          <span class="rule-index">01</span>
+          <div>
+            <h3>认准目标</h3>
+            <p>从<b>顶端</b>到<b>底端</b>，煎饼必须依次是 <b>1、2、…、N</b>。数字越大，饼越宽；顶端最小，底端最大。</p>
+          </div>
+        </li>
+        <li>
+          <span class="rule-index">02</span>
+          <div>
+            <h3>落铲选缝</h3>
+            <p>移动鼠标，锅铲会指向离它最近的有效缝隙，并亮起金线。只能从<b>第 2 张下方</b>一直选到<b>整摞最底下</b>，一共 <b>N − 1</b> 个落点：顶部的单张缝隙只翻 1 张、不改变排列，因此不提供；底边缝隙则翻起全部 N 张。</p>
+          </div>
+        </li>
+        <li>
+          <span class="rule-index">03</span>
+          <div>
+            <h3>整摞翻面</h3>
+            <p>左键点击（触屏轻点）后，缝隙<b>上方</b>的所有煎饼会整体抬起、绕水平轴翻转 180° 再落回；下方的饼不动。翻面期间会锁住输入，落稳后才更新排列与步数。</p>
+          </div>
+        </li>
+        <li>
+          <span class="rule-index">04</span>
+          <div>
+            <h3>计步与收录</h3>
+            <p>每完成一次有效翻面记 1 步，叠成后自动停表。首次成功就会收录；同一初始排列只保留一条档案，重玩会按“<b>步数更少优先，同歩数用时更短</b>”刷新最佳。</p>
+          </div>
+        </li>
+      </ol>
+
+      <p class="rules-foot">“参考最少”是该初始排列的理论最少步数，由游戏内搜索实时算出。把步数压到它，就是一次<b>最优出餐</b>。</p>
+    </div>
+  </aside>
+
+  <!-- 确认弹窗 -->
+  <div class="modal-layer" id="confirmModal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage" hidden>
+    <div class="modal-backdrop" data-confirm-cancel></div>
+    <div class="modal-card" role="document">
+      <span class="modal-mark" id="confirmMark" aria-hidden="true">!</span>
+      <p class="card-kicker" id="confirmKicker">请确认</p>
+      <h2 id="confirmTitle">确认操作</h2>
+      <p id="confirmMessage"></p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="confirmCancelBtn" type="button">取消</button>
+        <button class="btn btn-danger" id="confirmOkBtn" type="button">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
+  <div class="sr-only" id="liveRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="noscript">这个煎饼游戏需要启用 JavaScript 才能开火，请在浏览器设置中允许后刷新页面。</div>
+  </noscript>
+
+  <script src="game.js"></script>
+</body>
+</html>
